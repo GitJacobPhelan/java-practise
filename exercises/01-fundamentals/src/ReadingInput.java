@@ -13,5 +13,7 @@ public class ReadingInput {
         String name = scanner.nextLine().trim();
 
         System.out.println("You are called " + name + " and you are " + age + " years old!");
+
+        scanner.close();
     }
 }
