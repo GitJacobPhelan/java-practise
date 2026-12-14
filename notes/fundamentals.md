@@ -37,4 +37,34 @@ Explicit casting is converting a value from one data type to another through exp
 
 This type of casting is used in most frameworks as input from a user almost always takes values as a String. 
 
+## Types of Errors
+
+### Syntax (Compile-time)
+
+These errors prevent us from compiling our programs. This is when the grammar (or syntax) of Java is not followed. 
+
+Some common errors could be:
+
+- specifying a variable without a type
+- Forgetting a semicolon at the end of a statement
+- Mispelling or incorrectly capitalising a variable
+- Using reserved keywords as variable names
+- Using single equals signs to compare values
+
+### Run-time
+
+A debugger is usually used for these types of errors due to them being harder to spot. 
+
+## Packages
+
+Code must be packaged into a jar file which contains all of your code for distribution to be deployed. 
+
+An artefact is an assembly/combination of all project assets. 
+
+
+
+
+
+
+
 
