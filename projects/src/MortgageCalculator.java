@@ -8,8 +8,8 @@ public class MortgageCalculator {
             byte period,
             short numberOfPaymentsMade) {
 
-        float monthlyInterestRate = annualInterestRate / PERCENT / MONTHS_IN_YEAR;
-        short numberOfPayments = (short)(period * MONTHS_IN_YEAR);
+        float monthlyInterestRate = getMonthlyInterestRate(annualInterestRate);
+        short numberOfPayments = getNumberOfPayments(period);
 
         double balance = principal
                 * (Math.pow(1 + monthlyInterestRate, numberOfPayments) - Math.pow(1 + monthlyInterestRate, numberOfPaymentsMade))
@@ -23,13 +23,21 @@ public class MortgageCalculator {
             float annualInterestRate,
             byte period) {
 
-        float monthlyInterestRate = annualInterestRate / PERCENT / MONTHS_IN_YEAR;
-        short numberOfPayments = (short)(period * MONTHS_IN_YEAR);
+        float monthlyInterestRate = getMonthlyInterestRate(annualInterestRate);
+        short numberOfPayments = getNumberOfPayments(period);
 
         double mortgage = principal
                 * (monthlyInterestRate * Math.pow(1 + monthlyInterestRate, numberOfPayments))
                 / (Math.pow(1 + monthlyInterestRate, numberOfPayments) -1);
 
         return mortgage;
+    }
+
+    private static float getMonthlyInterestRate(float annualInterestRate) {
+        return annualInterestRate / PERCENT / MONTHS_IN_YEAR;
+    }
+
+    private static short getNumberOfPayments(byte period) {
+        return (short)(period * MONTHS_IN_YEAR);
     }
 }
