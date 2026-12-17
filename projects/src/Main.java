@@ -5,6 +5,8 @@ public class Main {
         float annualInterestRate = (float) ConsoleInput.readNumber("Annual Interest Rate: ", 1, 30);
         byte period = (byte) ConsoleInput.readNumber("Period (Years): ", 1, 30);
 
+        Mortgage mortgage = new Mortgage(principal, annualInterestRate, period);
+
         MortgageReport.printMortgage(principal, annualInterestRate, period);
         MortgageReport.printPaymentSchedule(period, principal, annualInterestRate);
     }
