@@ -6,9 +6,9 @@ public class MortgageCalculator {
     final static byte PERCENT = 100;
 
     public static void main(String[] args) {
-        int principal = (int) readNumber("Principal (£1K - £1M): ", 1000, 1_000_000);
-        float annualInterestRate = (float) readNumber("Annual Interest Rate: ", 1, 30);
-        byte period = (byte) readNumber("Period (Years): ", 1, 30);
+        int principal = (int) ConsoleInput.readNumber("Principal (£1K - £1M): ", 1000, 1_000_000);
+        float annualInterestRate = (float) ConsoleInput.readNumber("Annual Interest Rate: ", 1, 30);
+        byte period = (byte) ConsoleInput.readNumber("Period (Years): ", 1, 30);
 
         printMortgage(principal, annualInterestRate, period);
         printPaymentSchedule(period, principal, annualInterestRate);
@@ -31,20 +31,6 @@ public class MortgageCalculator {
             double balance = calculateBalance(principal, annualInterestRate, period, month);
             System.out.println(NumberFormat.getCurrencyInstance().format(balance));
         }
-    }
-
-    public static double readNumber(String prompt, double min, double max) {
-        Scanner scanner = new Scanner(System.in);
-        double value;
-        while (true) {
-            System.out.print(prompt);
-            value = scanner.nextFloat();
-            if (value >= min && value <= max)
-                break;
-
-            System.out.println("Enter a value between " + min + " and "  + max);
-        }
-        return value;
     }
 
     public static double calculateBalance(
