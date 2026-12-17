@@ -4,7 +4,7 @@ public class MortgageReport {
 
     public static void printMortgage(int principal, float annualInterestRate, byte period) {
         double mortgage = MortgageCalculator.calculateMortgage(principal, annualInterestRate, period);
-        String mortgageFormatted = NumberFormat.getCurrencyInstance().format(mortgage);
+        String mortgageFormatted = formatCurrency(mortgage);
         System.out.println();
         System.out.println("MORTGAGE");
         System.out.println("--------");
@@ -17,7 +17,12 @@ public class MortgageReport {
         System.out.println("----------------");
         for (short month = 1; month <= period * MortgageCalculator.MONTHS_IN_YEAR; month++) {
             double balance = MortgageCalculator.calculateBalance(principal, annualInterestRate, period, month);
-            System.out.println(NumberFormat.getCurrencyInstance().format(balance));
+            System.out.println(formatCurrency(balance));
         }
     }
+
+    private static String formatCurrency(double amount) {
+        return NumberFormat.getCurrencyInstance().format(amount);
+    }
+
 }
