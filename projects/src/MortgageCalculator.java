@@ -18,21 +18,6 @@ public class MortgageCalculator {
         return balance;
     }
 
-    public static double calculateMortgage(
-            int principal,
-            float annualInterestRate,
-            byte period) {
-
-        float monthlyInterestRate = getMonthlyInterestRate(annualInterestRate);
-        short numberOfPayments = getNumberOfPayments(period);
-
-        double mortgage = principal
-                * (monthlyInterestRate * Math.pow(1 + monthlyInterestRate, numberOfPayments))
-                / (Math.pow(1 + monthlyInterestRate, numberOfPayments) -1);
-
-        return mortgage;
-    }
-
     private static float getMonthlyInterestRate(float annualInterestRate) {
         return annualInterestRate / PERCENT / MONTHS_IN_YEAR;
     }
