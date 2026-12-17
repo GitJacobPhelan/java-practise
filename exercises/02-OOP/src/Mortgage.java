@@ -23,11 +23,22 @@ public class Mortgage {
         return mortgage;
     }
 
+    public double calculateBalance(int numberOfPaymentsMade) {
+        double monthlyInterestRate = getMonthlyInterestRate();
+        int numberOfPayments = getNumberOfPayments();
+
+        double balance = principal
+                * (Math.pow(1 + monthlyInterestRate, numberOfPayments) - Math.pow(1 + monthlyInterestRate, numberOfPaymentsMade))
+                / (Math.pow(1 + monthlyInterestRate, numberOfPayments) - 1);
+
+        return balance;
+    }
+
     private double getMonthlyInterestRate() {
         return annualInterestRate / PERCENT / MONTHS_IN_YEAR;
     }
 
-    private int getNumberOfPayments() {
+    public int getNumberOfPayments() {
         return period * MONTHS_IN_YEAR;
     }
 }

@@ -11,12 +11,12 @@ public class MortgageReport {
         System.out.println("Monthly Payments: " + mortgageFormatted);
     }
 
-    public static void printPaymentSchedule(byte period, int principal, float annualInterestRate) {
+    public static void printPaymentSchedule(Mortgage mortgage) {
         System.out.println();
         System.out.println("PAYMENT SCHEDULE");
         System.out.println("----------------");
-        for (short month = 1; month <= period * MortgageCalculator.MONTHS_IN_YEAR; month++) {
-            double balance = MortgageCalculator.calculateBalance(principal, annualInterestRate, period, month);
+        for (int month = 1; month <= mortgage.getNumberOfPayments(); month++) {
+            double balance = mortgage.calculateBalance(month);
             System.out.println(formatCurrency(balance));
         }
     }
