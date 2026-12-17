@@ -1,9 +1,9 @@
 import java.util.Scanner;
 
 public class ConsoleInput {
+    private static final Scanner scanner = new Scanner(System.in);
 
     public static double readNumber(String prompt, double min, double max) {
-        Scanner scanner = new Scanner(System.in);
         double value;
         while (true) {
             System.out.print(prompt);
