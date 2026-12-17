@@ -7,7 +7,7 @@ public class Main {
 
         Mortgage mortgage = new Mortgage(principal, annualInterestRate, period);
 
-        MortgageReport.printMortgage(principal, annualInterestRate, period);
+        MortgageReport.printMortgage(mortgage);
         MortgageReport.printPaymentSchedule(period, principal, annualInterestRate);
     }
 }

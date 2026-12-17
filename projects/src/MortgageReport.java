@@ -2,9 +2,9 @@ import java.text.NumberFormat;
 
 public class MortgageReport {
 
-    public static void printMortgage(int principal, float annualInterestRate, byte period) {
-        double mortgage = MortgageCalculator.calculateMortgage(principal, annualInterestRate, period);
-        String mortgageFormatted = formatCurrency(mortgage);
+    public static void printMortgage(Mortgage mortgage) {
+        double monthlyPayment = mortgage.calculateMonthlyPayment();
+        String mortgageFormatted = formatCurrency(monthlyPayment);
         System.out.println();
         System.out.println("MORTGAGE");
         System.out.println("--------");
